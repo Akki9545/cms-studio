@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { Hero } from "./Hero";
 import { Engineered } from "./Engineered";
+import MetricsBento from "@/components/MetricsBento";
 import { Footer } from "./Footer";
 
 const PAGE_TITLE =
@@ -47,6 +48,7 @@ export default function Home() {
     <main className="overflow-x-clip">
       <Hero />
       <Engineered />
+      <MetricsBento />
       <Footer />
     </main>
   );

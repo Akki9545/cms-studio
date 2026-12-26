@@ -585,65 +585,43 @@ function AuditRadar({ dark }: { dark: boolean }) {
 /* ================================================================== */
 
 function CardSurface({ dark, children }: { dark: boolean; children: React.ReactNode }) {
-  if (dark) {
-    return (
-      <div
-        className="h-full w-full p-4 md:p-5"
-        style={{
-          borderRadius: "var(--radius)",
-          background: "var(--card)",
-          border: "var(--border-w) solid var(--border)",
-          boxShadow: "0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03) inset",
-          transition: "transform 300ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms ease, border-color 300ms ease",
-        }}
-        onMouseEnter={(e) => {
-          const el = e.currentTarget;
-          el.style.transform = "translateY(-3px)";
-          el.style.boxShadow = "0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 0 30px rgba(37,99,235,0.08)";
-          el.style.borderColor = "rgba(56,189,248,0.2)";
-        }}
-        onMouseLeave={(e) => {
-          const el = e.currentTarget;
-          el.style.transform = "translateY(0)";
-          el.style.boxShadow = "0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03) inset";
-          el.style.borderColor = "var(--border)";
-        }}
-      >
-        {children}
-      </div>
-    );
-  }
-
-  const brutal = document.documentElement.dataset.theme === "neo-brutal";
+  const brutal = !dark;
+  const borderColor = brutal ? "2px solid #09090b" : "var(--border-w) solid var(--border)";
+  const borderRadius = brutal ? 2 : "var(--radius)";
+  const bg = brutal ? "#fffdf5" : "var(--card)";
+  const shadowBase = brutal ? "4px 4px 0 #09090b" : "0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03) inset";
+  const shadowHover = brutal ? "6px 6px 0 #09090b" : "0 8px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset, 0 0 30px rgba(37,99,235,0.08)";
 
   return (
     <div
       className="h-full w-full p-4 md:p-5"
       style={{
-        borderRadius: brutal ? 2 : "var(--radius)",
-        border: brutal ? "2px solid #09090b" : "var(--border-w) solid var(--border)",
-        background: brutal ? "#fffdf5" : "var(--card)",
-        boxShadow: brutal ? "4px 4px 0 #09090b" : "var(--shadow)",
-        transition: "transform 250ms cubic-bezier(0.22,1,0.36,1), box-shadow 250ms ease",
+        borderRadius: borderRadius,
+        background: bg,
+        border: borderColor,
+        boxShadow: shadowBase,
+        transition: "transform 300ms cubic-bezier(0.22,1,0.36,1), box-shadow 300ms ease, border-color 300ms ease",
       }}
       onMouseEnter={(e) => {
         const el = e.currentTarget;
         if (brutal) {
           el.style.transform = "translate(-1px,-1px)";
-          el.style.boxShadow = "6px 6px 0 #09090b";
+          el.style.boxShadow = shadowHover;
         } else {
-          el.style.transform = "translateY(-2px)";
-          el.style.boxShadow = "var(--shadow-hover)";
+          el.style.transform = "translateY(-3px)";
+          el.style.boxShadow = shadowHover;
+          el.style.borderColor = "rgba(56,189,248,0.2)";
         }
       }}
       onMouseLeave={(e) => {
         const el = e.currentTarget;
         if (brutal) {
           el.style.transform = "translate(0,0)";
-          el.style.boxShadow = "4px 4px 0 #09090b";
+          el.style.boxShadow = shadowBase;
         } else {
           el.style.transform = "translateY(0)";
-          el.style.boxShadow = "var(--shadow)";
+          el.style.boxShadow = shadowBase;
+          el.style.borderColor = "var(--border)";
         }
       }}
     >

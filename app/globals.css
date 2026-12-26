@@ -1,0 +1,182 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* dark-bento (default) — obsidian canvas, elevated obsidian surfaces.
+       (shadcn's light defaults are NOT used here; every token below is
+       the dark-bento value so no surface ever turns white-on-white.) */
+    --bg: #06070a;
+    --card: #0e1015;
+    --card-2: #12151e;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    /* Cobalt brand accent — the *fill* colour (buttons, tinted tiles). */
+    --accent: #2563eb;
+    /* Brighter accent used only for accent-coloured *text/icons* so it clears
+       AA on dark surfaces (#2563eb alone sits at ~3.6:1 on the card, which
+       fails for 11px eyebrows). White text on the #2563eb fill stays #fff. */
+    --accent-bright: #60a5fa;
+    --accent-glow: #38bdf8;
+    --accent-silver: #e2e8f0;
+    --accent-text: #ffffff;
+    /* Emerald — live availability dots; bright enough on the dark card. */
+    --live: #10b981;
+    --radius: 0.625rem;
+    --radius-sm: 8px;
+    --border-w: 1px;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-hover: 0 4px 16px rgb(0 0 0 / 0.5);
+    /* shadcn semantic tokens — wired to the dark-bento palette above (the
+       shadcn v4 bridge needs them to exist under Tailwind v3). */
+    --background: #06070a;
+    --foreground: #f8fafc;
+    --card-foreground: #f8fafc;
+    --popover: #0e1015;
+    --popover-foreground: #f8fafc;
+    --primary: #2563eb;
+    --primary-foreground: #ffffff;
+    --secondary: #12151e;
+    --secondary-foreground: #e2e8f0;
+    --muted: #12151e;
+    --muted-foreground: #94a3b8;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --input: rgba(255, 255, 255, 0.09);
+    --ring: #38bdf8;
+    --chart-1: #2563eb;
+    --chart-2: #38bdf8;
+    --chart-3: #10b981;
+    --chart-4: #f59e0b;
+    --chart-5: #ef4444;
+    --sidebar: #0e1015;
+    --sidebar-foreground: #f8fafc;
+    --sidebar-primary: #2563eb;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #12151e;
+    --sidebar-accent-foreground: #e2e8f0;
+    --sidebar-border: rgba(255, 255, 255, 0.09);
+    --sidebar-ring: #38bdf8;
+  }
+
+  body[data-theme="swiss-minimal"] {
+    --bg: #f8f9fa;
+    --card: #ffffff;
+    --card-2: #f4f4f5;
+    --border: #e2e8f0;
+    --text: #09090b;
+    --text-muted: #52525b;
+    --accent: #2563eb;
+    /* Darker cobalt for accent text on the light surfaces (~6.7:1 vs 5.3:1). */
+    --accent-bright: #1d4ed8;
+    --accent-glow: #38bdf8;
+    --accent-silver: #e2e8f0;
+    --accent-text: #ffffff;
+    /* Darker emerald keeps the live dot/icons readable on white. */
+    --live: #047857;
+    --radius: 8px;
+    --radius-sm: 6px;
+    --border-w: 1px;
+    --shadow: 0 1px 2px rgb(9 9 11 / 0.06);
+    --shadow-hover: 0 4px 14px rgb(9 9 11 / 0.08);
+    /* shadcn bridge tokens for this light theme (--border reused above) */
+    --background: #f7f7f5;
+    --foreground: #09090b;
+    --ring: #1d4ed8;
+  }
+
+  body[data-theme="neo-brutal"] {
+    --bg: #fffdf7;
+    --card: #fffdf7;
+    --card-2: #f5f3e9;
+    --border: #09090b;
+    --text: #000000;
+    --text-muted: #404040;
+    --accent: #2563eb;
+    /* Cobalt already clears ~4.8:1 on the near-white card here, so the
+       foreground token stays the brand cobalt. */
+    --accent-bright: #2563eb;
+    --accent-glow: #38bdf8;
+    --accent-silver: #e2e8f0;
+    --accent-text: #ffffff;
+    --live: #047857;
+    --radius: 2px;
+    --radius-sm: 2px;
+    --border-w: 2px;
+    --shadow: 4px 4px 0px #09090b;
+    --shadow-hover: 6px 6px 0px #09090b;
+    /* shadcn bridge tokens for this theme (--border reused above) */
+    --background: #fffdf5;
+    --foreground: #09090b;
+    --ring: #2563eb;
+  }
+  .theme {
+    /* Type roles: display headings = Space Grotesk, body = Inter (both from
+       next/font). --font-mono is JetBrains Mono. */
+    --font-heading: var(--font-display);
+    --font-sans: var(--font-sans);
+  }
+  /* Default border/outline colors follow the active theme tokens.
+     (Plain CSS instead of `@apply` so the CSS-var colors resolve under
+     Tailwind v3, where opacity modifiers on var() colors error out.) */
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in srgb, var(--ring) 50%, transparent);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body,
+  main {
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+  /* Display type — Space Grotesk for editorial headings. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+}

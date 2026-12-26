@@ -12,7 +12,7 @@
  *   - new domain = edit `siteUrl` (or set NEXT_PUBLIC_SITE_URL in env)
  */
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://softwarepro.online"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.softwarepro.online"
 ).replace(/\/+$/, "");
 
 export const site = {

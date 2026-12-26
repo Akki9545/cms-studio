@@ -37,7 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
 /* ------------------------------------------------------------------ */
 
 const DEFAULT_TITLE =
-  "Website & Custom App Development Studio in Nagpur | Climbing Management Services";
+  "Website & Custom App Development Studio in Nagpur | Software Pro";
 
 const DESCRIPTION =
   "Website & custom app development studio in Nagpur, India. High-converting business websites, e-commerce stores, micro-SaaS, and mobile apps live in 5 days with direct WhatsApp lead capture.";
@@ -102,7 +102,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Climbing Management Services — high-converting websites and custom business apps, live in 5 days.",
+        alt: "Software Pro — high-converting websites and custom business apps, live in 5 days.",
       },
     ],
   },
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DESCRIPTION,
-    creator: "@climbingmgmt",
+    creator: "@softwarepronagpur",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -125,7 +125,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/logo.png", type: "image/png" }],
+    icon: [{ url: "/icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
   },
 };
 

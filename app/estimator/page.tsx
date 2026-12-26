@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: FULL_TITLE,
     description: PAGE_DESCRIPTION,
-    creator: "@climbingmgmt",
+    creator: "@softwarepronagpur",
     images: ["/opengraph-image"],
   },
 };

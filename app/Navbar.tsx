@@ -13,11 +13,12 @@ import { Menu, X } from "lucide-react";
 import { site, waHref } from "@/config/site";
 import { MagneticButton } from "@/components/MagneticButton";
 import { useThemeVibe, type ThemeId } from "./theme-vibe";
+import { SoftwareProLogo } from "./SoftwareProLogo";
 
 /* ------------------------------------------------------------------ */
 /* Sticky multi-page navbar:                                           */
 /*   Desktop (md+) — strict 3-zone row:                                */
-/*     Left   — transparent /logo.png (32px) + brand lockup            */
+/*     Left   — transparent /logo-mark.png (32px) + brand lockup            */
 /*     Center — Home / Work / Estimator / Process (spring layoutId)    */
 /*     Right  — single primary WhatsApp CTA (magnetic on desktop)      */
 /*   Mobile (<768px) — brand + WhatsApp CTA + origin-aware menu        */
@@ -163,7 +164,7 @@ export function Navbar() {
   const brutal = theme === "neo-brutal";
 
   const whatsappHref = waHref(
-    "Hi Climbing Management Services — I'd like a free sample demo."
+    "Hi Software Pro — I'd like a free sample demo."
   );
 
   const isActive = (href: string) =>
@@ -238,36 +239,13 @@ export function Navbar() {
 
       {/* Main row */}
       <div className="flex items-center justify-between gap-1.5 px-2 py-2 sm:gap-4 sm:px-4 sm:py-2.5">
-        {/* Left — transparent /logo.png (32px height) + compact brand lockup */}
+        {/* Left — logo mark + brand lockup */}
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-1.5 no-underline sm:gap-2.5"
+          className="flex min-w-0 items-center no-underline"
           aria-label={`${site.brandName} — go to home page`}
         >
-          <img
-            src={site.logoPath}
-            alt={`${site.brandName} — ${site.subLabel} logo`}
-            width={32}
-            height={32}
-            className="block h-8 w-8 shrink-0 object-contain"
-          />
-          <div className="flex min-w-0 flex-col">
-            <span
-              className="truncate whitespace-nowrap text-[10.5px] font-bold leading-tight tracking-[-0.025em] sm:text-[13.5px] sm:tracking-[-0.02em]"
-              style={{
-                color: "var(--text)",
-                fontFamily: "var(--font-display), var(--font-sans), system-ui",
-              }}
-            >
-              {site.brandName}
-            </span>
-            <span
-              className="hidden font-mono text-[9px] uppercase leading-tight tracking-[0.08em] sm:block"
-              style={{ color: "var(--text-muted)", marginTop: 1 }}
-            >
-              {site.subLabel}
-            </span>
-          </div>
+          <SoftwareProLogo />
         </Link>
 
         {/* Center — desktop route links (md+) with spring layoutId pill */}

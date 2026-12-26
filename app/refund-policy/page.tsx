@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${REFUND_TITLE} | ${site.brandName}`,
     description: REFUND_DESCRIPTION,
-    creator: "@climbingmgmt",
+    creator: "@softwarepronagpur",
     images: ["/opengraph-image"],
   },
 };

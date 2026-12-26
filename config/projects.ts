@@ -35,7 +35,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "TypeScript", "Flutter", "FusionCharts", "Firebase Analytics"],
     delivery: "10 days",
     ctaMessage:
-      "Hi Climbing Management Services — I want a fintech / advisory platform like SahiLimit (web + Flutter app).",
+      "Hi Software Pro — I want a fintech / advisory platform like SahiLimit (web + Flutter app).",
   },
   {
     id: "uselo",
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "Firebase", "Flutter (Android)", "WhatsApp Business API"],
     delivery: "14 days",
     ctaMessage:
-      "Hi Climbing Management Services — I want a shop & rental khata micro-SaaS like UseLo.",
+      "Hi Software Pro — I want a shop & rental khata micro-SaaS like UseLo.",
   },
   {
     id: "local",
@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     tech: ["Next.js", "WhatsApp CTA", "Google Business API", "SEO Core"],
     delivery: "5 days",
     ctaMessage:
-      "Hi Climbing Management Services — I want a fast local lead-gen site like your dental / real-estate / coaching demos.",
+      "Hi Software Pro — I want a fast local lead-gen site like your dental / real-estate / coaching demos.",
   },
 ];
 

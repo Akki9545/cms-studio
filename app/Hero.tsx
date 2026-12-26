@@ -145,7 +145,7 @@ const STUDIO_SHOWCASES = [
     title: "SahiLimit",
     subtitle: "Direct Bank Advisory Platform",
     src: "/projects/sahilimit-browser.png",
-    alt: "SahiLimit fintech advisory platform web dashboard built by Climbing Management Services",
+    alt: "SahiLimit fintech advisory platform web dashboard built by Software Pro",
     width: 1345,
     height: 591,
     href: "/work",
@@ -226,7 +226,7 @@ export function Hero() {
   }, []);
 
   const whatsappHref = waHref(
-    "Hi Climbing Management Services — I'd like to book a free sample demo."
+    "Hi Software Pro — I'd like to book a free sample demo."
   );
 
   const line = `${t.stripBorderWidth}px solid ${t.stripBorderColor}`;

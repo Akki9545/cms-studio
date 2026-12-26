@@ -5,9 +5,9 @@ import { Engineered } from "./Engineered";
 import { Footer } from "./Footer";
 
 const PAGE_TITLE =
-  "Website & Custom App Development Studio in Nagpur | Climbing Management Services";
+  "Website & Custom App Development Studio in Nagpur | Software Pro";
 const PAGE_DESCRIPTION =
-  "Custom websites, e-commerce stores, micro-SaaS, and mobile apps built in Nagpur and live in 5 days. Book a free sample demo from Climbing Management Services.";
+  "Custom websites, e-commerce stores, micro-SaaS, and mobile apps built in Nagpur and live in 5 days. Book a free sample demo from Software Pro.";
 
 export const metadata: Metadata = {
   title: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    creator: "@climbingmgmt",
+    creator: "@softwarepronagpur",
     images: ["/opengraph-image"],
   },
 };

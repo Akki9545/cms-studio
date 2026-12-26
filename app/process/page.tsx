@@ -8,7 +8,7 @@ import { Footer } from "../Footer";
 const PAGE_TITLE = "How We Build Websites in 5 Days — Process & FAQs";
 const FULL_TITLE = `${PAGE_TITLE} | ${siteConfig.brandName}`;
 const PAGE_DESCRIPTION =
-  "How Climbing Management Services builds and launches websites in 5 days — free sample demo first, 50% advance payment rule, full domain and code ownership, and direct Nagpur support.";
+  "How Software Pro builds and launches websites in 5 days — free sample demo first, 50% advance payment rule, full domain and code ownership, and direct Nagpur support.";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: FULL_TITLE,
     description: PAGE_DESCRIPTION,
-    creator: "@climbingmgmt",
+    creator: "@softwarepronagpur",
     images: ["/opengraph-image"],
   },
 };

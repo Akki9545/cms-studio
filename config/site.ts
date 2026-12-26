@@ -16,8 +16,8 @@ const SITE_URL = (
 ).replace(/\/+$/, "");
 
 export const site = {
-  brandName: "Climbing Management Services",
-  subLabel: "Digital & Tech Studio",
+  brandName: "Software Pro",
+  subLabel: "DIGITAL & TECH STUDIO",
   /**
    * Production origin used to build absolute URLs (OpenGraph image,
    * canonical, sitemap, robots). Override with NEXT_PUBLIC_SITE_URL or
@@ -30,7 +30,7 @@ export const site = {
   phoneRaw: "919545254085",
   /** How the phone is presented in the UI. */
   phoneDisplay: "+91 95452 54085",
-  email: "hello.climbingmanagement@gmail.com",
+  email: "softwareprostudio.nagpur@gmail.com",
   address: "Plot No. 16, Dhobale Layout, Faras, Koradi Road, Nagpur - 440030",
   streetAddress: "Plot No. 16, Dhobale Layout, Faras, Koradi Road",
   addressLocality: "Nagpur",
@@ -46,7 +46,7 @@ export const site = {
     "Micro-SaaS Development",
     "Mobile App Development",
   ] as readonly string[],
-  logoPath: "/logo.png",
+  logoPath: "/logo-mark.png",
   /** Optional Udyam (MSME) registration number; shown in Footer only when non-empty. */
   udyamNumber: "",
   /** Optional GST identification number; shown in Footer only when non-empty. */

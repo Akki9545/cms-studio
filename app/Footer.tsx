@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Phone, ArrowRight, ArrowUpRight } from "lucide-react";
 import { site, phoneDisplay, telHref, waHref, mailtoHref } from "@/config/site";
+import { SoftwareProLogo } from "./SoftwareProLogo";
 
 /* ------------------------------------------------------------------ */
 /* Final CTA banner + Corporate Footer                                 */
@@ -9,7 +10,7 @@ import { site, phoneDisplay, telHref, waHref, mailtoHref } from "@/config/site";
 /* ------------------------------------------------------------------ */
 
 const FOOTER_WA = waHref(
-  "Hi Climbing Management Services — I need a website or custom app this week. Please show me a live sample."
+  "Hi Software Pro — I need a website or custom app this week. Please show me a live sample."
 );
 
 const QUICK_LINKS = [
@@ -143,22 +144,7 @@ export function Footer() {
           {/* Brand lockup */}
           <div className="min-w-0">
             <div className="flex items-center gap-3">
-              <span
-                className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden p-1"
-                style={{
-                  borderRadius: "var(--radius)",
-                  background: "var(--card)",
-                  border: "var(--border-w) solid var(--border)",
-                }}
-              >
-                <img
-                  src={site.logoPath}
-                  alt={`${site.brandName} — ${site.subLabel} logo`}
-                  width={36}
-                  height={36}
-                  className="block h-full w-full object-contain"
-                />
-              </span>
+              <SoftwareProLogo />
               <div className="min-w-0">
                 <div
                   className="text-[14.5px] font-extrabold leading-tight tracking-[-0.01em]"

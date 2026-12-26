@@ -5,7 +5,7 @@ import { Footer } from "../Footer";
 
 const PAGE_TITLE = "Live Web, Mobile App & SaaS Portfolio | Nagpur Tech Studio";
 const PAGE_DESCRIPTION =
-  "Explore live web platforms, Flutter mobile apps, and micro-SaaS products built by Climbing Management Services in Nagpur — including SahiLimit, UseLo, and local business lead-gen demos.";
+  "Explore live web platforms, Flutter mobile apps, and micro-SaaS products built by Software Pro in Nagpur — including SahiLimit, UseLo, and local business lead-gen demos.";
 
 export const metadata: Metadata = {
   title: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    creator: "@climbingmgmt",
+    creator: "@softwarepronagpur",
     images: ["/opengraph-image"],
   },
 };

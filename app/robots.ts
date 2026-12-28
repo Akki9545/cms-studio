@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // Unlisted internal billing tool — never crawl or follow.
+      disallow: ["/billing"],
     },
     sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
   };

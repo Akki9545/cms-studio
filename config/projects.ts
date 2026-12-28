@@ -3,9 +3,10 @@ import {
   Landmark,
   ShoppingBag,
   Store,
+  Stethoscope,
 } from "lucide-react";
 
-export type ProjectId = "sahilimit" | "uselo" | "local";
+export type ProjectId = "aarogya" | "sahilimit" | "uselo" | "local";
 
 export interface Project {
   id: ProjectId;
@@ -19,11 +20,47 @@ export interface Project {
   problem: string;
   tech: string[];
   delivery: string;
+  /** Optional crisp highlight chips shown in the drawer */
+  highlights?: string[];
+  /** Optional live demo / panel links, always opened in a new tab */
+  links?: Array<{ label: string; href: string }>;
   /** Pre-filled WhatsApp message for the "Want Something Similar?" CTA */
   ctaMessage: string;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: "aarogya",
+    name: "Aarogya Dental & Implant Studio",
+    tagline: "Clinic Web App & Admin Console",
+    tag: "Healthcare SaaS Demo · Live",
+    icon: Stethoscope,
+    problem:
+      "A high-conversion spatial clinic platform built for Nagpur dental & specialty clinics featuring a 3-language Maharashtra compliance rate card (English, Marathi, Hindi) with printable QR standee, interactive 0% EMI cost estimator, live queue display, instant WhatsApp booking, and a synced clinic admin console.",
+    tech: [
+      "Next.js",
+      "i18n EN · MR · HI",
+      "QR Standee",
+      "WhatsApp API",
+      "Admin Console",
+    ],
+    delivery: "Live",
+    highlights: [
+      "Spatial Dark / Light UI",
+      "3-Language Rate Card + QR Standee",
+      "0% EMI Simulator & WhatsApp Booking",
+      "Live-Synced /admin Console",
+    ],
+    links: [
+      { label: "View Live Demo", href: "https://clinic.softwarepro.online" },
+      {
+        label: "Explore Admin Panel",
+        href: "https://clinic.softwarepro.online/admin",
+      },
+    ],
+    ctaMessage:
+      "Hi Software Pro — I want a clinic web app + admin console like Aarogya Dental & Implant Studio.",
+  },
   {
     id: "sahilimit",
     name: "SahiLimit",

@@ -7,6 +7,7 @@ import { useThemeVibe, type ThemeId } from "../theme-vibe";
 import { PROJECTS, type Project, type ProjectId } from "@/config/projects";
 import SpotlightCard from "@/components/SpotlightCard";
 import {
+  AarogyaPreview,
   SahiLimitPreview,
   LocalPreview,
   UseLoPreview,
@@ -214,6 +215,18 @@ export function Portfolio() {
 
       {/* Bento grid: strict 1-col on mobile, 2-col on md+ */}
       <div className="mx-auto grid max-w-[980px] grid-cols-1 gap-3.5 md:grid-cols-2">
+        {/* Flagship — full-width Aarogya healthcare demo */}
+        <div className="min-w-0 md:col-span-2">
+          <ProjectCard
+            project={find("aarogya")}
+            onOpen={() => open("aarogya")}
+            spotlights={spotlights}
+            brutal={brutal}
+          >
+            <AarogyaPreview />
+          </ProjectCard>
+        </div>
+
         <div className="flex min-w-0">
           <ProjectCard
             project={find("sahilimit")}

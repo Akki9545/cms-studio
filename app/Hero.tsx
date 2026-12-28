@@ -140,6 +140,18 @@ const HERO_THEME: Record<ThemeId, HeroTheme> = {
 const STUDIO_SHOWCASES = [
   {
     index: "01",
+    category: "Healthcare",
+    status: "Live Demo",
+    title: "Aarogya Dental & Implant",
+    subtitle: "3-Language Clinic Platform + Admin Console",
+    src: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=1200&q=80",
+    alt: "Aarogya Dental & Implant Studio clinic web platform with 3-language rate card and WhatsApp booking",
+    width: 1200,
+    height: 533,
+    href: "/work",
+  },
+  {
+    index: "02",
     category: "Fintech",
     status: "Web + App",
     title: "SahiLimit",
@@ -148,18 +160,6 @@ const STUDIO_SHOWCASES = [
     alt: "SahiLimit fintech advisory platform web dashboard built by Software Pro",
     width: 1345,
     height: 591,
-    href: "/work",
-  },
-  {
-    index: "02",
-    category: "Micro-SaaS",
-    status: "OwnerKhata OS",
-    title: "UseLo",
-    subtitle: "Shop & Rental Khata Dashboard",
-    src: "/projects/uselo-khata.png",
-    alt: "UseLo OwnerKhata rental management and digital khata SaaS dashboard preview",
-    width: 1345,
-    height: 575,
     href: "/work",
   },
 ] as const;
@@ -181,6 +181,66 @@ const STUDIO_METRICS = [
     icon: IndianRupee,
   },
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* Cell image — next/image for local screenshots, native <img> with    */
+/* a designed cobalt-gradient fallback for remote editorial photos     */
+/* ------------------------------------------------------------------ */
+
+function HeroCellImage({
+  item,
+}: {
+  item: (typeof STUDIO_SHOWCASES)[number];
+}) {
+  const [failed, setFailed] = useState(false);
+  const isRemote = item.src.startsWith("http");
+
+  if (isRemote && !failed) {
+    return (
+      <img
+        src={item.src}
+        alt={item.alt}
+        width={item.width}
+        height={item.height}
+        fetchPriority="high"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+    );
+  }
+
+  if (isRemote) {
+    return (
+      <div
+        aria-hidden="true"
+        className="grid h-full w-full place-items-center"
+        style={{
+          background: "linear-gradient(135deg, #1e3a8a, #2563eb 55%, #38bdf8)",
+        }}
+      >
+        <span
+          className="rounded px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em]"
+          style={{ color: "rgba(255,255,255,0.9)", background: "rgba(9,10,15,0.34)" }}
+        >
+          {item.title}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={item.src}
+      alt={item.alt}
+      width={item.width}
+      height={item.height}
+      priority
+      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 394px"
+      className="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+    />
+  );
+}
 
 /* Pulsing emerald live dot — reserved strictly for availability. */
 function PulsingDot() {
@@ -474,35 +534,13 @@ export function Hero() {
                   borderBottom: line,
                 }}
               >
-                {item.index === "02" ? (
-                  <div className="h-full w-full bg-black/40 p-2">
-                    <div className="relative h-full w-full overflow-hidden">
-                      <Image
-                        src={item.src}
-                        alt={item.alt}
-                        width={item.width}
-                        height={item.height}
-                        priority
-                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 394px"
-                        className="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0d12]/70 via-[#0b0d12]/25 to-transparent"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    priority
-                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 394px"
-                    className="block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                <div className="relative h-full w-full overflow-hidden">
+                  <HeroCellImage item={item} />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0b0d12]/70 via-[#0b0d12]/25 to-transparent"
                   />
-                )}
+                </div>
               </div>
 
               {/* Bottom caption row */}

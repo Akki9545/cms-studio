@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, MessageCircle, Clock, Layers, Target } from "lucide-react";
+import {
+  X,
+  MessageCircle,
+  Clock,
+  Layers,
+  Target,
+  Sparkles,
+  ExternalLink,
+} from "lucide-react";
 import { waHref } from "@/config/site";
 import type { Project } from "@/config/projects";
 
@@ -181,6 +189,76 @@ export function ProjectDrawer({
             ))}
           </div>
         </div>
+
+        {/* Highlights */}
+        {shown.highlights && shown.highlights.length > 0 ? (
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--text-muted)" }}>
+              <Sparkles size={14} aria-hidden="true" />
+              <span className="font-mono" style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                Key Highlights
+              </span>
+            </div>
+            <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {shown.highlights.map((h) => (
+                <span
+                  key={h}
+                  className="font-mono tabular"
+                  style={{
+                    padding: "4px 10px",
+                    borderRadius: 999,
+                    fontSize: 11,
+                    fontWeight: 600,
+                    background: "color-mix(in srgb, var(--accent) 15%, transparent)",
+                    color: "var(--accent-bright)",
+                    border: "var(--border-w) solid var(--border)",
+                  }}
+                >
+                  {h}
+                </span>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {/* Live access */}
+        {shown.links && shown.links.length > 0 ? (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+            }}
+          >
+            {shown.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  padding: "11px 14px",
+                  borderRadius: "calc(var(--radius) - 2px)",
+                  background: "var(--card-2)",
+                  border: "var(--border-w) solid var(--border)",
+                  color: "var(--text)",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  letterSpacing: "-0.01em",
+                  textDecoration: "none",
+                  transition: "border-color 200ms ease, box-shadow 200ms ease",
+                }}
+              >
+                {l.label}
+                <ExternalLink size={14} aria-hidden="true" style={{ color: "var(--accent-bright)" }} />
+              </a>
+            ))}
+          </div>
+        ) : null}
 
         {/* Delivery */}
         <div

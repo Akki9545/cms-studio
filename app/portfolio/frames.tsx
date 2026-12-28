@@ -162,6 +162,121 @@ function EditorialImg({
 }
 
 /* ------------------------------------------------------------------ */
+/* 0 — Aarogya flagship healthcare preview                             */
+/* ------------------------------------------------------------------ */
+
+export function AarogyaPreview() {
+  return (
+    <div
+      className="w-full overflow-hidden"
+      style={{
+        borderRadius: "var(--radius)",
+        border: "var(--border-w) solid var(--border)",
+        background: "var(--card)",
+        boxShadow:
+          "0 0 0 1px rgb(56 189 248 / 0.16), 0 16px 40px -16px rgb(37 99 235 / 0.38)",
+        opacity: 0,
+        animation: "fade-in 420ms ease forwards",
+      }}
+    >
+      {/* hero — editorial dental photo with designed gradient fallback */}
+      <div
+        className="relative aspect-[16/9] w-full sm:aspect-[16/7]"
+        style={{ background: "var(--card-2)" }}
+      >
+        <EditorialImg
+          src={UNSPLASH.dental}
+          alt="Aarogya Dental & Implant Studio clinic platform preview with 3-language rate card and WhatsApp booking for Nagpur clinics"
+          label="Aarogya Dental"
+          fallbackFrom="linear-gradient(135deg, #0c4a6e, #0e7490 55%, #38bdf8)"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(6,7,10,0.08) 28%, rgba(6,7,10,0.84) 100%)",
+          }}
+        />
+        <div
+          className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-white"
+          style={{
+            background: "rgba(9,10,15,0.78)",
+            border: "1px solid rgba(255,255,255,0.18)",
+          }}
+        >
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: "var(--live)" }}
+          />
+          <span className="font-mono tabular text-[9px] font-bold tracking-[0.04em]">
+            Live · clinic.softwarepro.online
+          </span>
+        </div>
+        <div className="absolute bottom-2.5 left-3 right-3 text-white">
+          <div
+            className="font-mono text-[9px] font-bold uppercase tracking-[0.12em]"
+            style={{ color: "#7dd3fc" }}
+          >
+            Healthcare SaaS Demo
+          </div>
+          <div className="mt-0.5 text-[14px] font-extrabold leading-tight tracking-[-0.01em] sm:text-[15px]">
+            3-Language Rate Card · 0% EMI · WhatsApp Booking
+          </div>
+        </div>
+      </div>
+
+      {/* sub + live demo CTAs below the photo */}
+      <div
+        className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4"
+      >
+        <div
+          className="text-[12px] leading-[1.45] sm:text-[12.5px]"
+          style={{ color: "var(--text-muted)" }}
+        >
+          Synced /admin console, live queue display, and printable QR standee
+          for Nagpur dental &amp; specialty clinics.
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <a
+            href="https://clinic.softwarepro.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 px-3 py-2 text-[11.5px] font-bold no-underline"
+            style={{
+              borderRadius: "var(--radius-sm)",
+              background: "var(--accent)",
+              color: "var(--accent-text)",
+            }}
+          >
+            View Live Demo
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <a
+            href="https://clinic.softwarepro.online/admin"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 px-3 py-2 text-[11.5px] font-bold no-underline"
+            style={{
+              borderRadius: "var(--radius-sm)",
+              background: "var(--card-2)",
+              color: "var(--text)",
+              border: "var(--border-w) solid var(--border)",
+            }}
+          >
+            Explore Admin Panel
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* 1 — SahiLimit featured preview                                      */
 /* ------------------------------------------------------------------ */
 

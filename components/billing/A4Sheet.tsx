@@ -119,16 +119,36 @@ export function A4Sheet({ doc, profile }: A4SheetProps) {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {/* Same canonical brand asset as app/SoftwareProLogo.tsx —
-                prints as crisp vector-quality at its 1024px source. */}
-            <Image
-              src="/logo-mark.png"
-              alt="Software Pro logo mark"
-              width={38}
-              height={38}
-              priority
-              style={{ width: 38, height: 38, display: "block", flexShrink: 0 }}
-            />
+            {/* SP monogram (trimmed 512px crop of the canonical 1024px
+                lockup) on a crisp #0A0F1C brand tile — the white and
+                cyan/silver elements of the mark stay legible on the
+                white sheet and print reliably. */}
+            <div
+              style={{
+                width: 48,
+                height: 48,
+                flexShrink: 0,
+                borderRadius: 12,
+                background: "#0A0F1C",
+                border: "1px solid rgba(30, 41, 59, 0.4)",
+                boxShadow: "0 1px 2px rgba(15, 23, 42, 0.12)",
+                padding: 8,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                printColorAdjust: "exact",
+                WebkitPrintColorAdjust: "exact",
+              }}
+            >
+              <Image
+                src="/logo-mark-mono.png"
+                alt="Software Pro logo mark"
+                width={32}
+                height={32}
+                priority
+                style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+              />
+            </div>
             <div>
               <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.15, color: INK }}>
                 {profile.brandName}
@@ -426,6 +446,26 @@ export function A4Sheet({ doc, profile }: A4SheetProps) {
                     For {profile.signatory.trim()}
                   </div>
                 )}
+                {/* Signature slot: reserved height keeps the layout stable
+                    whether or not a signature is printed. When present,
+                    mix-blend-multiply drops the white PNG background onto
+                    the white sheet seamlessly. */}
+                <div style={{ height: 44, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
+                  {profile.signatureOn && profile.signature !== "" ? (
+                    <img
+                      src={profile.signature}
+                      alt="Digital signature"
+                      style={{
+                        height: 44,
+                        maxWidth: 150,
+                        objectFit: "contain",
+                        objectPosition: "center bottom",
+                        display: "block",
+                        mixBlendMode: "multiply",
+                      }}
+                    />
+                  ) : null}
+                </div>
                 <div
                   style={{
                     borderTop: `1px solid ${MUT}`,

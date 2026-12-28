@@ -35,6 +35,7 @@ import {
   readJSON,
   STORAGE_KEYS,
   uid,
+  withoutSignature,
   writeJSON,
 } from "./types";
 import "./billing.css";
@@ -87,7 +88,9 @@ export function BillingStudio() {
       id: uid(),
       savedAt: new Date().toISOString(),
       doc: d,
-      profile: p,
+      /* Strip the device-only signature blob - history stays light and the
+         live profile (with its signature) always wins at print time. */
+      profile: withoutSignature(p),
     };
     setHistory((prev) => {
       const next = [entry, ...prev].slice(0, HISTORY_CAP);

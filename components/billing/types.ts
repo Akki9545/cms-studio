@@ -48,6 +48,9 @@ export interface StudioProfile {
   ifsc: string;
   upiId: string;
   signatory: string;
+  /** data:image/png|webp;base64 signature, "" when none (device-only). */
+  signature: string;
+  signatureOn: boolean;
 }
 
 export interface HistoryEntry {
@@ -101,6 +104,8 @@ export const DEFAULT_PROFILE: StudioProfile = {
   ifsc: "",
   upiId: "",
   signatory: "Climbing Management Services",
+  signature: "",
+  signatureOn: true,
 };
 
 export const PRESETS: Preset[] = [
@@ -438,15 +443,45 @@ export function pickDoc(raw: unknown): BillingDoc | null {
   };
 }
 
+/**
+ * A signature is only accepted as a PNG or WebP data URL with pure
+ * base64 payload — SVG (scriptable) and remote URLs are rejected, and
+ * the ~85 KB cap keeps localStorage comfortable. Prototype-pollution
+ * keys are still ignored by the field-by-field pick below.
+ */
+const SIGNATURE_RE = /^data:image\/(png|webp);base64,[A-Za-z0-9+/=]+$/;
+export const SIGNATURE_MAX_CHARS = 85_000;
+
 export function pickProfile(raw: unknown): StudioProfile | null {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) return null;
   const o = raw as Record<string, unknown>;
   const p: StudioProfile = { ...DEFAULT_PROFILE };
-  (Object.keys(p) as Array<keyof StudioProfile>).forEach((k) => {
-    const v = o[k];
-    if (typeof v === "string") p[k] = v.slice(0, 200);
-  });
+  (Object.keys(p) as Array<Exclude<keyof StudioProfile, "signatureOn">>).forEach(
+    (k) => {
+      const v = o[k];
+      if (typeof v === "string") p[k] = v.slice(0, 200);
+    },
+  );
+  // signature & signatureOn need dedicated guards — the loop above would
+  // either truncate the data URL to 200 chars or skip the boolean entirely.
+  p.signature =
+    typeof o.signature === "string" &&
+    SIGNATURE_RE.test(o.signature) &&
+    o.signature.length <= SIGNATURE_MAX_CHARS
+      ? o.signature
+      : "";
+  p.signatureOn = typeof o.signatureOn === "boolean" ? o.signatureOn : p.signature !== "";
   return p;
+}
+
+/**
+ * History snapshots keep only what the document needs to re-open;
+ * device-only signature blobs are dropped so 40 entries stay light.
+ */
+export function withoutSignature(p: StudioProfile): StudioProfile {
+  const { signature, ...rest } = p;
+  void signature;
+  return { ...rest, signature: "", signatureOn: true };
 }
 
 export function pickHistory(raw: unknown): HistoryEntry[] {
@@ -456,7 +491,7 @@ export function pickHistory(raw: unknown): HistoryEntry[] {
     .map((e) => {
       const entry = (e ?? {}) as Record<string, unknown>;
       const doc = pickDoc(entry.doc);
-      const profile = pickProfile(entry.profile) ?? DEFAULT_PROFILE;
+      const profile = withoutSignature(pickProfile(entry.profile) ?? DEFAULT_PROFILE);
       if (!doc) return null;
       return {
         id: typeof entry.id === "string" ? entry.id.slice(0, 64) : uid(),

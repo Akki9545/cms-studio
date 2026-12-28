@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, KeyRound, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { SignaturePanel } from "./SignaturePanel";
 import {
   StudioProfile,
   DEFAULT_PROFILE,
@@ -21,7 +22,8 @@ interface SettingsDrawerProps {
   onProfileChange: (p: StudioProfile) => void;
 }
 
-type FieldKey = keyof StudioProfile;
+/* Signature / signatureOn are managed by SignaturePanel, not the field grid. */
+type FieldKey = Exclude<keyof StudioProfile, "signature" | "signatureOn">;
 
 const GROUPS: Array<{
   title: string;
@@ -276,6 +278,8 @@ export function SettingsDrawer({
               </button>
             </div>
           </div>
+
+          <SignaturePanel profile={profile} onProfileChange={onProfileChange} />
 
           <button
             type="button"

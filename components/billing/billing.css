@@ -27,10 +27,13 @@
     margin: 0;
   }
 
+  /* Exactly one A4 page: fixed height + hidden overflow, so content can
+     never bleed onto a second sheet. */
   html,
   body {
     width: 210mm;
-    min-height: 297mm;
+    height: 297mm;
+    overflow: hidden;
     background: #FFFFFF !important;
     margin: 0 !important;
     padding: 0 !important;

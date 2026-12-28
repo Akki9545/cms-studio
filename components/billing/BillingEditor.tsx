@@ -235,16 +235,24 @@ export function BillingEditor({
   const addPreset = (presetId: string) => {
     const p = PRESETS.find((x) => x.id === presetId);
     if (!p) return;
-    setItems((items) => [
-      ...items,
-      {
-        id: blankItem().id,
-        name: p.title,
-        description: p.description,
-        qty: 1,
-        price: p.price,
-      },
-    ]);
+    const presetItem: BillingDoc["items"][number] = {
+      id: blankItem().id,
+      name: p.title,
+      description: p.description,
+      qty: 1,
+      price: p.price,
+    };
+    setItems((items) => {
+      /* If the only row is still the untouched default (blank name, ₹0),
+         the preset REPLACES it instead of appending below a blank ₹0 row. */
+      const isLoneBlankRow =
+        items.length === 1 &&
+        items[0].name.trim() === "" &&
+        items[0].description.trim() === "" &&
+        items[0].price === 0;
+      if (isLoneBlankRow) return [presetItem];
+      return [...items, presetItem];
+    });
   };
 
   const switchMode = (mode: BillingDoc["mode"]) => {

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import {
   BillingDoc,
   StudioProfile,
@@ -15,31 +16,74 @@ interface A4SheetProps {
 
 const A4_W = 210;
 
-const NAVY = "#0A0F1C";
-const TEAL = "#0D9488";
-const INK = "#111827";
-const MUT = "#4B5563";
-const FAINT = "#6B7280";
-const LINE = "#E5E7EB";
-const STRIPE = "#F3F4F6";
+/* ------------------------------------------------------------------ */
+/* Executive palette — crisp, white, printer-friendly (slate/teal)     */
+/* ------------------------------------------------------------------ */
+const INK = "#0F172A"; // slate-900 — wordmark & rule lines
+const BODY = "#111827"; // gray-900 — body text
+const MUT = "#475569"; // slate-600 — secondary text
+const SOFT = "#64748B"; // slate-500 — eyebrows / sub-brand
+const FAINT = "#94A3B8"; // slate-400 — footer strip
+const LINE = "#E2E8F0"; // slate-200 — hairline dividers
+const TINT = "#F8FAFC"; // slate-50 — soft cards
+const THEAD_BG = "#F1F5F9"; // slate-100 — table header
+const THEAD_FG = "#334155"; // slate-700 — table header text
+
+const PILL = {
+  QUOTATION: { bg: "#F0FDFA", fg: "#0F766E", border: "#CCFBF1" }, // teal-50/700/200
+  BILL_OF_SUPPLY: { bg: "#EEF2FF", fg: "#4338CA", border: "#C7D2FE" }, // indigo-50/700/200
+} as const;
+
+/* sky-500 -> teal-500 -> indigo-600 */
+const ACCENT_BAR =
+  "linear-gradient(90deg, #0EA5E9 0%, #14B8A6 50%, #4F46E5 100%)";
 
 export function A4Sheet({ doc, profile }: A4SheetProps) {
   const totals = computeTotals(doc);
   const terms = docTerms(doc, totals);
   const isBill = doc.mode === "BILL_OF_SUPPLY";
+  const pill = PILL[doc.mode];
   const hasBank =
     profile.bankName.trim() !== "" || profile.accountNumber.trim() !== "";
-  const hasReg =
-    profile.pan.trim() !== "" || profile.udyam.trim() !== "";
+  const hasUpi = profile.upiId.trim() !== "";
+  const hasReg = profile.pan.trim() !== "" || profile.udyam.trim() !== "";
+
+  const monoNum: CSSProperties = {
+    fontVariantNumeric: "tabular-nums",
+    fontFeatureSettings: '"tnum" 1',
+  };
+
+  /* Fully blank rows (no name, no description, ₹0) must never print. */
+  const visibleItems = doc.items.filter(
+    (it) =>
+      !(it.name.trim() === "" && it.description.trim() === "" && it.price === 0),
+  );
+
+  /* Client contact line, trimmed parts joined with ", " —
+     "Dr. Sharma, 7820909193", never "Dr. Sharma , 7820909193". */
+  const clientContact = [doc.contactPerson, doc.clientPhone]
+    .map((s) => s.trim())
+    .filter((s) => s !== "")
+    .join(", ");
+
+  const contactMeta = [profile.website, profile.phone, profile.city]
+    .map((s) => s.trim())
+    .filter((s) => s !== "");
 
   const cellBase: CSSProperties = {
     padding: "5px 8px",
     borderBottom: `1px solid ${LINE}`,
     verticalAlign: "top",
   };
-  const monoNum: CSSProperties = {
-    fontVariantNumeric: "tabular-nums",
-    fontFeatureSettings: '"tnum" 1',
+  const thBase: CSSProperties = {
+    padding: "6px 8px",
+    background: THEAD_BG,
+    color: THEAD_FG,
+    fontSize: 8.5,
+    fontWeight: 700,
+    letterSpacing: "0.05em",
+    borderTop: `1px solid ${LINE}`,
+    borderBottom: `1px solid ${LINE}`,
   };
 
   return (
@@ -47,10 +91,10 @@ export function A4Sheet({ doc, profile }: A4SheetProps) {
       className="a4-sheet"
       style={{
         width: `${A4_W}mm`,
-        minHeight: 0,
+        minHeight: "297mm",
         height: "100%",
         background: "#FFFFFF",
-        color: INK,
+        color: BODY,
         fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
         fontSize: 10,
         lineHeight: 1.45,
@@ -59,328 +103,362 @@ export function A4Sheet({ doc, profile }: A4SheetProps) {
         overflow: "hidden",
       }}
     >
-      {/* Masthead */}
-      <div style={{ background: NAVY, position: "relative" }}>
-        <div style={{ height: 3, background: TEAL }} />
+      {/* Slim accent bar — full-bleed on the white sheet */}
+      <div style={{ height: 6, background: ACCENT_BAR, flexShrink: 0 }} />
+
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", padding: "14mm" }}>
+        {/* Letterhead */}
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-start",
             gap: 16,
-            padding: "14px 18px 16px",
-            color: "#FFFFFF",
+            borderBottom: `1px solid ${LINE}`,
+            paddingBottom: 12,
           }}
         >
-          <div>
-            <div
-              style={{
-                fontSize: 17,
-                fontWeight: 800,
-                letterSpacing: "0.06em",
-                color: "#FFFFFF",
-              }}
-            >
-              {profile.brandName}
-            </div>
-            <div
-              style={{
-                fontSize: 9.5,
-                color: "#94A3B8",
-                letterSpacing: "0.04em",
-                marginTop: 2,
-              }}
-            >
-              {profile.subBrand}
-            </div>
-            <div
-              style={{
-                fontSize: 9,
-                color: "#94A3B8",
-                marginTop: 8,
-                display: "flex",
-                flexDirection: "column",
-                gap: 2,
-              }}
-            >
-              {profile.website.trim() !== "" && <span>{profile.website}</span>}
-              {profile.phone.trim() !== "" && <span>{profile.phone}</span>}
-              {profile.city.trim() !== "" && <span>{profile.city}</span>}
-              {profile.fullAddress.trim() !== "" && (
-                <span style={{ maxWidth: 220, overflowWrap: "anywhere" }}>
-                  {profile.fullAddress}
-                </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            {/* Same canonical brand asset as app/SoftwareProLogo.tsx —
+                prints as crisp vector-quality at its 1024px source. */}
+            <Image
+              src="/logo-mark.png"
+              alt="Software Pro logo mark"
+              width={38}
+              height={38}
+              priority
+              style={{ width: 38, height: 38, display: "block", flexShrink: 0 }}
+            />
+            <div>
+              <div style={{ fontSize: 15, fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.15, color: INK }}>
+                {profile.brandName}
+              </div>
+              <div style={{ fontSize: 9, color: SOFT, marginTop: 1 }}>{profile.subBrand}</div>
+              {contactMeta.length > 0 && (
+                <div style={{ fontSize: 8.5, color: MUT, marginTop: 4 }}>
+                  {contactMeta.join("  •  ")}
+                  {profile.fullAddress.trim() !== "" && (
+                    <div style={{ maxWidth: 240, overflowWrap: "anywhere" }}>
+                      {profile.fullAddress}
+                    </div>
+                  )}
+                </div>
               )}
             </div>
           </div>
-          <div style={{ textAlign: "right" }}>
+
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 7, flexShrink: 0 }}>
             <div
               style={{
-                display: "inline-block",
-                border: `1.5px solid ${TEAL}`,
-                color: TEAL,
-                fontSize: 10.5,
+                borderRadius: 999,
+                border: `1px solid ${pill.border}`,
+                background: pill.bg,
+                color: pill.fg,
+                fontSize: 9,
                 fontWeight: 800,
                 letterSpacing: "0.08em",
-                padding: "4px 10px",
+                padding: "3px 11px",
               }}
             >
               {isBill ? "BILL OF SUPPLY" : "QUOTATION"}
             </div>
-            <div style={{ fontSize: 9, color: "#CBD5E1", marginTop: 8 }}>
-              Doc No: <span style={{ ...monoNum, fontWeight: 600 }}>{doc.docNo || "—"}</span>
+            <div style={{ fontSize: 9, color: MUT, display: "flex", flexDirection: "column", gap: 2, textAlign: "right" }}>
+              <span>
+                Doc No.{" "}
+                <span style={{ ...monoNum, fontWeight: 700, color: INK }}>
+                  {doc.docNo || "—"}
+                </span>
+              </span>
+              <span>
+                Date{" "}
+                <span style={{ ...monoNum, fontWeight: 700, color: INK }}>{safeDateLabel(doc.date)}</span>
+              </span>
+              {!isBill && doc.validUntil !== "" && (
+                <span>
+                  Valid Until{" "}
+                  <span style={{ ...monoNum, fontWeight: 700, color: INK }}>{safeDateLabel(doc.validUntil)}</span>
+                </span>
+              )}
             </div>
-            <div style={{ fontSize: 9, color: "#CBD5E1" }}>
-              Date: <span style={{ ...monoNum, fontWeight: 600 }}>{safeDateLabel(doc.date)}</span>
-            </div>
-            {!isBill && doc.validUntil !== "" && (
-              <div style={{ fontSize: 9, color: "#CBD5E1" }}>
-                Valid Until: <span style={{ ...monoNum, fontWeight: 600 }}>{safeDateLabel(doc.validUntil)}</span>
-              </div>
-            )}
           </div>
         </div>
-      </div>
 
-      <div style={{ padding: "14px 18px", flex: 1, display: "flex", flexDirection: "column" }}>
-        {/* Client card */}
-        <div style={{ display: "flex", gap: 14 }}>
+        {/* Prepared For + Project/Validity card */}
+        <div style={{ display: "flex", gap: 12, marginTop: 12 }}>
           <div
             style={{
-              width: "46%",
+              width: "54%",
               border: `1px solid ${LINE}`,
-              background: STRIPE,
-              borderRadius: 3,
-              padding: "9px 11px",
+              background: TINT,
+              borderRadius: 4,
+              padding: "8px 10px",
             }}
           >
-            <div
-              style={{
-                fontSize: 8.5,
-                fontWeight: 700,
-                letterSpacing: "0.1em",
-                color: FAINT,
-                marginBottom: 4,
-              }}
-            >
+            <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: "0.1em", color: FAINT, marginBottom: 3 }}>
               {isBill ? "SUPPLIED TO" : "PREPARED FOR"}
             </div>
             <div style={{ fontSize: 12, fontWeight: 700, color: INK }}>
               {doc.clientName.trim() === "" ? "—" : doc.clientName}
             </div>
-            <div style={{ fontSize: 9, color: MUT, marginTop: 2 }}>
-              {doc.contactPerson.trim() !== "" ? `${doc.contactPerson}, ` : ""}
-              {doc.clientPhone.trim() !== "" ? doc.clientPhone : ""}
-            </div>
+            {clientContact !== "" && (
+              <div style={{ fontSize: 9, color: MUT, marginTop: 2 }}>{clientContact}</div>
+            )}
             {doc.clientAddress.trim() !== "" && (
               <div style={{ fontSize: 9, color: MUT, marginTop: 2, overflowWrap: "anywhere" }}>
                 {doc.clientAddress}
               </div>
             )}
           </div>
-          <div style={{ flex: 1, fontSize: 9, color: MUT, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            {hasReg ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                {profile.pan.trim() !== "" && (
-                  <span>
-                    PAN: <span style={monoNum}>{profile.pan}</span>
-                  </span>
-                )}
-                {profile.udyam.trim() !== "" && (
-                  <span>
-                    Udyam (MSME): <span style={monoNum}>{profile.udyam}</span>
-                  </span>
-                )}
+
+          <div
+            style={{
+              flex: 1,
+              border: `1px solid ${LINE}`,
+              background: "#FFFFFF",
+              borderRadius: 4,
+              padding: "8px 10px",
+            }}
+          >
+            <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: "0.1em", color: FAINT, marginBottom: 3 }}>
+              {isBill ? "SETTLEMENT" : "PROJECT & VALIDITY"}
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 2, fontSize: 9, color: MUT }}>
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <span>{isBill ? "Amount Received" : "Valid Until"}</span>
+                <span style={{ ...monoNum, fontWeight: 600, color: INK }}>
+                  {isBill ? formatINR(totals.received) : safeDateLabel(doc.validUntil)}
+                </span>
               </div>
-            ) : null}
+              {isBill ? (
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                  <span>Balance Due</span>
+                  <span style={{ ...monoNum, fontWeight: 700, color: INK }}>{formatINR(totals.balance)}</span>
+                </div>
+              ) : (
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                  <span>Advance ({doc.advancePct}%)</span>
+                  <span style={{ ...monoNum, fontWeight: 600, color: INK }}>{formatINR(totals.advance)}</span>
+                </div>
+              )}
+              {hasReg && (
+                <>
+                  {profile.pan.trim() !== "" && (
+                    <div>
+                      PAN: <span style={{ ...monoNum, fontWeight: 600 }}>{profile.pan}</span>
+                    </div>
+                  )}
+                  {profile.udyam.trim() !== "" && (
+                    <div>
+                      Udyam (MSME): <span style={{ ...monoNum, fontWeight: 600 }}>{profile.udyam}</span>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Line items */}
-        <table
-          style={{
-            width: "100%",
-            borderCollapse: "collapse",
-            marginTop: 14,
-            fontSize: 9.5,
-          }}
-        >
-          <thead>
-            <tr style={{ background: NAVY, color: "#FFFFFF" }}>
-              <th style={{ ...cellBase, textAlign: "left", fontWeight: 700, borderBottom: "none" }}>
-                # &amp; Description
-              </th>
-              <th style={{ ...cellBase, textAlign: "center", width: 34, borderBottom: "none" }}>Qty</th>
-              <th style={{ ...cellBase, textAlign: "right", width: 56, borderBottom: "none" }}>Unit ₹</th>
-              <th style={{ ...cellBase, textAlign: "right", width: 70, borderBottom: "none" }}>Amount ₹</th>
-            </tr>
-          </thead>
-          <tbody>
-            {doc.items.map((it, i) => (
-              <tr key={it.id} style={{ background: i % 2 === 1 ? STRIPE : "transparent" }}>
-                <td style={cellBase}>
-                  <span style={{ fontWeight: 600, color: INK }}>{it.name.trim() === "" ? "—" : it.name}</span>
-                  {it.description.trim() !== "" && (
-                    <div style={{ fontSize: 8.5, color: MUT, marginTop: 1 }}>
-                      {it.description}
-                    </div>
-                  )}
-                </td>
-                <td style={{ ...cellBase, ...monoNum, textAlign: "center" }}>{it.qty}</td>
-                <td style={{ ...cellBase, ...monoNum, textAlign: "right" }}>
-                  {formatINR(it.price)}
-                </td>
-                <td style={{ ...cellBase, ...monoNum, textAlign: "right", fontWeight: 600 }}>
-                  {formatINR(it.qty * it.price)}
-                </td>
+        {/* Middle — line items + financial summary (flex-1 pushes the footer down) */}
+        <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              marginTop: 14,
+              fontSize: 9.5,
+            }}
+          >
+            <thead>
+              <tr>
+                <th style={{ ...thBase, textAlign: "left" }}># &amp; Description</th>
+                <th style={{ ...thBase, textAlign: "center", width: 32 }}>Qty</th>
+                <th style={{ ...thBase, textAlign: "right", width: 58 }}>Unit ₹</th>
+                <th style={{ ...thBase, textAlign: "right", width: 70 }}>Amount ₹</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-
-        {/* Totals + terms */}
-        <div style={{ display: "flex", gap: 14, marginTop: 12 }}>
-          <div style={{ width: "52%", display: "flex", flexDirection: "column", gap: 8 }}>
-            <div style={{ fontSize: 8.5, color: FAINT, fontWeight: 600, letterSpacing: "0.08em" }}>
-              TERMS &amp; CONDITIONS
-            </div>
-            <ol style={{ margin: 0, padding: "0 0 0 14px", fontSize: 8.5, color: MUT }}>
-              {terms.map((t, i) => (
-                <li key={i} style={{ margin: "0 0 3px" }}>
-                  {t}
-                </li>
+            </thead>
+            <tbody>
+              {visibleItems.map((it, i) => (
+                <tr key={it.id} style={{ background: i % 2 === 1 ? TINT : "transparent" }}>
+                  <td style={cellBase}>
+                    <span style={{ fontWeight: 600, color: INK }}>
+                      {i + 1}. {it.name}
+                    </span>
+                    {it.description.trim() !== "" && (
+                      <div style={{ fontSize: 8.5, color: MUT, marginTop: 1 }}>
+                        {it.description}
+                      </div>
+                    )}
+                  </td>
+                  <td style={{ ...cellBase, ...monoNum, textAlign: "center" }}>{it.qty}</td>
+                  <td style={{ ...cellBase, ...monoNum, textAlign: "right" }}>
+                    {formatINR(it.price)}
+                  </td>
+                  <td style={{ ...cellBase, ...monoNum, textAlign: "right", fontWeight: 600 }}>
+                    {formatINR(it.qty * it.price)}
+                  </td>
+                </tr>
               ))}
-            </ol>
-            <div style={{ fontSize: 8.5, color: MUT }}>
-              GST Not Applicable — Unregistered Service Provider under Sec. 22 of CGST Act, 2017.
+            </tbody>
+          </table>
+
+          {/* Financial summary card — right-aligned under the table */}
+          <div
+            style={{
+              alignSelf: "flex-end",
+              width: "47%",
+              marginTop: 12,
+              border: `1px solid ${LINE}`,
+              background: TINT,
+              borderRadius: 4,
+              padding: "9px 11px",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "2.5px 0", color: MUT }}>
+              <span>Subtotal</span>
+              <span style={monoNum}>{formatINR(totals.subtotal)}</span>
             </div>
-          </div>
-          <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "3px 0", color: MUT }}>
-                <span>Subtotal</span>
-                <span style={monoNum}>{formatINR(totals.subtotal)}</span>
+            {totals.discount > 0 && (
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "2.5px 0", color: MUT }}>
+                <span>Discount ({doc.discountType === "PERCENT" ? `${doc.discountValue}%` : "flat"})</span>
+                <span style={monoNum}>−{formatINR(totals.discount)}</span>
               </div>
-              {totals.discount > 0 && (
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "3px 0", color: MUT }}>
-                  <span>Discount ({doc.discountType === "PERCENT" ? `${doc.discountValue}%` : "flat"})</span>
-                  <span style={monoNum}>−{formatINR(totals.discount)}</span>
+            )}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                fontSize: 12,
+                fontWeight: 800,
+                color: INK,
+                padding: "6px 0 4px",
+                borderTop: `1.5px solid ${INK}`,
+                marginTop: 3,
+              }}
+            >
+              <span>{isBill ? "GRAND TOTAL" : "TOTAL DUE"}</span>
+              <span style={monoNum}>{formatINR(totals.total)}</span>
+            </div>
+            {isBill ? (
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "2.5px 0", color: MUT }}>
+                  <span>Amount Received</span>
+                  <span style={monoNum}>{formatINR(totals.received)}</span>
                 </div>
-              )}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  fontSize: 12,
-                  fontWeight: 800,
-                  color: INK,
-                  padding: "6px 0",
-                  borderTop: `1.5px solid ${INK}`,
-                  marginTop: 2,
-                }}
-              >
-                <span>TOTAL DUE</span>
-                <span style={monoNum}>{formatINR(totals.total)}</span>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, fontWeight: 700, color: INK, padding: "2.5px 0" }}>
+                  <span>Balance Due</span>
+                  <span style={monoNum}>{formatINR(totals.balance)}</span>
+                </div>
               </div>
-              {isBill ? (
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "3px 0", color: MUT }}>
-                    <span>Amount Received</span>
-                    <span style={monoNum}>{formatINR(totals.received)}</span>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, fontWeight: 700, color: INK, padding: "3px 0" }}>
-                    <span>Balance Due</span>
-                    <span style={monoNum}>{formatINR(totals.balance)}</span>
-                  </div>
-                </div>
-              ) : (
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "3px 0", color: MUT }}>
+            ) : (
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "2.5px 0", color: MUT }}>
                   <span>Advance Payable ({doc.advancePct}%)</span>
                   <span style={{ ...monoNum, fontWeight: 700, color: INK }}>{formatINR(totals.advance)}</span>
                 </div>
-              )}
-            </div>
-
-            {/* Payment block — only when at least one field is set */}
-            {(hasBank || profile.upiId.trim() !== "") && (
-              <div
-                style={{
-                  marginTop: 10,
-                  border: `1px solid ${LINE}`,
-                  borderRadius: 3,
-                  background: STRIPE,
-                  padding: "8px 10px",
-                }}
-              >
-                <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: "0.1em", color: FAINT, marginBottom: 4 }}>
-                  PAYMENT DETAILS
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9.5, padding: "2.5px 0", color: MUT }}>
+                  <span>Balance on Delivery</span>
+                  <span style={monoNum}>{formatINR(totals.balance)}</span>
                 </div>
-                {profile.upiId.trim() !== "" && (
-                  <div style={{ fontSize: 9, color: INK }}>
-                    UPI: <span style={{ ...monoNum, fontWeight: 600 }}>{profile.upiId}</span>
-                  </div>
-                )}
-                {hasBank && (
-                  <div style={{ fontSize: 9, color: MUT, marginTop: 2, overflowWrap: "anywhere" }}>
-                    {profile.bankHolder.trim() !== "" && (
-                      <div>Account Holder: {profile.bankHolder}</div>
-                    )}
-                    <div>
-                      {[profile.bankName, profile.accountNumber, profile.ifsc]
-                        .filter((v) => v.trim() !== "")
-                        .join("  ·  ")}
-                    </div>
-                  </div>
-                )}
               </div>
             )}
           </div>
+
+          {doc.notes.trim() !== "" && (
+            <div style={{ fontSize: 8.5, color: MUT, marginTop: 10, borderLeft: "2px solid #14B8A6", paddingLeft: 8 }}>
+              Notes: {doc.notes}
+            </div>
+          )}
         </div>
 
-        {doc.notes.trim() !== "" && (
-          <div style={{ fontSize: 8.5, color: MUT, marginTop: 10, borderLeft: `2px solid ${TEAL}`, paddingLeft: 8 }}>
-            Notes: {doc.notes}
-          </div>
-        )}
-
-        {/* Signatory */}
+        {/* Bottom-docked footer block */}
         <div
           style={{
             marginTop: "auto",
-            paddingTop: 18,
-            display: "flex",
-            justifyContent: "flex-end",
+            paddingTop: 14,
+            borderTop: `1px solid ${LINE}`,
           }}
         >
-          <div style={{ textAlign: "center", width: 190 }}>
-            <div style={{ fontSize: 9, fontWeight: 600, color: MUT, marginBottom: 24 }}>
-              For {profile.signatory}
+          <div style={{ display: "flex", gap: 18 }}>
+            <div style={{ width: "62%", display: "flex", flexDirection: "column", gap: 5 }}>
+              <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: "0.08em", color: SOFT }}>
+                TERMS &amp; CONDITIONS
+              </div>
+              <ol style={{ margin: 0, padding: "0 0 0 13px", fontSize: 8, color: MUT }}>
+                {terms.map((t, i) => (
+                  <li key={i} style={{ margin: "0 0 3px" }}>
+                    {t}
+                  </li>
+                ))}
+              </ol>
+              <div style={{ fontSize: 8, color: MUT }}>
+                GST Not Applicable — Unregistered Service Provider under Sec. 22 of CGST Act, 2017.
+              </div>
+              {(hasBank || hasUpi) && (
+                <div style={{ marginTop: 2 }}>
+                  <div style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: "0.08em", color: SOFT, marginBottom: 2 }}>
+                    PAYMENT / BANK &amp; UPI
+                  </div>
+                  {hasUpi && (
+                    <div style={{ fontSize: 9, color: INK }}>
+                      UPI: <span style={{ ...monoNum, fontWeight: 600 }}>{profile.upiId}</span>
+                    </div>
+                  )}
+                  {hasBank && (
+                    <div style={{ fontSize: 8.5, color: MUT, overflowWrap: "anywhere" }}>
+                      {profile.bankHolder.trim() !== "" && (
+                        <div>Account Holder: {profile.bankHolder}</div>
+                      )}
+                      <div>
+                        {[profile.bankName, profile.accountNumber, profile.ifsc]
+                          .filter((v) => v.trim() !== "")
+                          .join("  ·  ")}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
-            <div style={{ borderTop: `1px solid ${INK}`, paddingBottom: 3, fontSize: 9, color: INK, fontWeight: 600 }}>
-              Authorized Signatory
-            </div>
-            <div style={{ fontSize: 8.5, color: FAINT, marginTop: 4 }}>
-              Name &amp; Signature
+
+            <div style={{ flex: 1, display: "flex", justifyContent: "flex-end" }}>
+              <div style={{ textAlign: "center", width: 175 }}>
+                {profile.signatory.trim() !== "" && (
+                  <div style={{ fontSize: 9, fontWeight: 500, color: MUT, marginBottom: 26 }}>
+                    For {profile.signatory.trim()}
+                  </div>
+                )}
+                <div
+                  style={{
+                    borderTop: `1px solid ${MUT}`,
+                    paddingTop: 4,
+                    fontSize: 9,
+                    color: INK,
+                    fontWeight: 700,
+                  }}
+                >
+                  Authorized Signatory
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Footer strip */}
-        <div
-          style={{
-            marginTop: 14,
-            borderTop: `1px solid ${LINE}`,
-            paddingTop: 6,
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: 8,
-            color: FAINT,
-          }}
-        >
-          <span>{profile.brandName} — {profile.subBrand}</span>
-          <span style={monoNum}>
-            {doc.docNo || "—"} · {safeDateLabel(doc.date)}
-          </span>
+          <div
+            style={{
+              marginTop: 12,
+              paddingTop: 6,
+              borderTop: `1px solid ${LINE}`,
+              display: "flex",
+              justifyContent: "space-between",
+              fontSize: 8,
+              color: FAINT,
+            }}
+          >
+            <span>
+              {profile.brandName} — {profile.subBrand}
+            </span>
+            <span style={monoNum}>
+              {doc.docNo || "—"} • {safeDateLabel(doc.date)}
+            </span>
+          </div>
         </div>
       </div>
     </div>
